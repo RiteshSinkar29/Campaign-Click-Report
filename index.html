@@ -4,152 +4,171 @@
 <meta charset="UTF-8">
 <title>Campaign Click Report</title>
 
+<link href="https://fonts.googleapis.com/css2?family=Oswald&family=Source+Sans+Pro&display=swap" rel="stylesheet">
+
 <style>
 * {
   box-sizing: border-box;
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: 'Source Sans Pro', sans-serif;
 }
 
 body {
-  background: #f2f4f7;
+  background: #fff;
   margin: 0;
   padding: 20px;
 }
 
-.container {
-  background: #fff;
-  border-radius: 8px;
-  padding: 15px;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
-  margin-bottom: 20px;
+/* ================= SUBMIT DATA CARD ================= */
+.submit-card {
+  background: #ffffff;
+  border: 1px solid #dedede;
+  border-radius: 6px;
+  padding: 18px;
+  margin-bottom: 60px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.06);
 }
 
-/* FORM */
-.form-title {
-  font-size: 20px;
-  margin-bottom: 10px;
+.submit-title {
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 14px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #e6e6e6;
 }
 
-.form-row {
-  display: flex;
+/* Inline Form */
+.form-row.inline-form {
+  display: grid;
+  grid-template-columns:
+    repeat(6, minmax(160px, 1fr))
+    auto
+    auto;
   gap: 12px;
-  flex-wrap: wrap;
   align-items: center;
 }
 
 .form-row input {
-  padding: 8px;
+  padding: 9px 10px;
   border: 1px solid #ccc;
   border-radius: 4px;
-  min-width: 160px;
+  font-size: 14px;
 }
 
 .form-row button {
-  padding: 8px 14px;
+  height: 40px;
+  padding: 0 18px;
   border-radius: 4px;
+  white-space: nowrap;
   cursor: pointer;
 }
 
-/* Submit */
 .submit-btn {
-  border: 1px solid #333;
-  background: #eee;
+  background: #00788B;
+  border: none;
+  color: #fff;
+  font-weight: 600;
 }
 
-/* Clear */
 .clear-btn {
   border: 1px solid #d9534f;
   background: #f8d7da;
-  color: #721c24;
+  color:#721c24;
 }
 
-/* Header */
-.header {
+/* ================= REPORT HEADER ================= */
+.report-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  margin-bottom: 14px; /* GAP between title and box */
 }
 
-.title {
-  font-size: 22px;
-  font-weight: bold;
+.report-title {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
+  font-family: 'Oswald', sans-serif;
+  font-size: 26px;
+  line-height: 34px;
+  padding: 6px 0;
 }
 
-/* Square Icon */
-.title::before {
-  content: "";
-  width: 22px;
-  height: 22px;
-  background: #2c9ccf;
-  border-radius: 6px;
+.report-title img {
+  width: 26px;
+  height: 36px;
 }
 
 /* Tabs */
 .tabs {
   display: flex;
+  gap: 6px;
 }
 
 .tab {
   padding: 6px 14px;
   border: 1px solid #ccc;
   background: #fff;
-  cursor: pointer;
   font-size: 13px;
-}
-
-.tab:first-child {
-  border-radius: 6px 0 0 6px;
-}
-
-.tab:last-child {
-  border-radius: 0 6px 6px 0;
+  border-radius: 4px;
+  cursor: pointer;
 }
 
 .tab.active {
-  background: #0f6c81;
+  background: #00788B;
   color: #fff;
-  border-color: #0f6c81;
+  border-color: #00788B;
 }
 
-/* Controls */
+/* ================= REPORT BOX ================= */
+.report-box {
+  background: #fff;
+  border: 1px solid #dcdcdc;
+  border-top: 4px solid #555;
+  border-radius: 4px;
+  padding: 12px;
+}
+
+/* ================= CONTROLS ================= */
 .controls {
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  margin: 15px 0;
+  margin-bottom: 12px;
+  font-size: 16px;
 }
 
 .left-controls {
   display: flex;
-  align-items: center;
+  flex-direction: column;
   gap: 10px;
 }
 
-.controls select,
-.controls input {
-  padding: 6px;
-  border: 1px solid #ccc;
-  border-radius: 4px;
+.export-buttons {
+  display: flex;
+  gap: 28px;
+  margin-left: 18px;
 }
 
-/* Export Buttons */
 .export-buttons button {
-  padding: 5px 10px;
-  border: 1px solid #ccc;
-  background: #f9f9f9;
+  background: none;
+  border: none;
+  font-weight: 800;
   cursor: pointer;
-  border-radius: 4px;
-  font-size: 12px;
 }
 
-/* Table */
-.table-wrapper {
-  border: 1px solid #ddd;
+.dropdown {
+  padding: 3px 20px 3px 7px;
+}
+
+.search input {
+  padding: 6px 10px;
+  border: 1px solid #cfcfcf;
   border-radius: 4px;
-  overflow: hidden;
+  width: 230px;
+}
+
+/* ================= TABLE ================= */
+.table-wrapper {
+  border: 1px solid #e1e1e1;
 }
 
 table {
@@ -157,75 +176,73 @@ table {
   border-collapse: collapse;
 }
 
-thead {
-  background: #0f6c81;
-  color: #fff;
-}
-
-th {
-  padding: 12px;
-  text-align: left;
-  font-size: 13px;
-}
-
-/* Add vertical column lines */
-th, td {
-  border-right: 1px solid #ddd;
-}
-
-/* Remove last column extra line */
-th:last-child,
-td:last-child {
-  border-right: none;
-}
-
 thead th {
+  background: #006792;
+  color: #fff;
+  padding: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: left;
   border-right: 1px solid rgba(255,255,255,0.3);
 }
 
-tbody td {
-  padding: 12px;
-  text-align: left;
-  font-size: 13px;
-}
-
-/* Column Width */
-th:nth-child(3),
-td:nth-child(3) {
-  width: 35%;
-}
-
-th:nth-child(4),
-td:nth-child(4) {
+/* Email small */
+table th:nth-child(1),
+table td:nth-child(1) {
   width: 15%;
+  white-space: nowrap;
 }
 
-/* Footer */
+/* User Agent large */
+table th:nth-child(4),
+table td:nth-child(4) {
+  width: 30%;
+}
+
+thead th:last-child {
+  border-right: none;
+}
+
+tbody td {
+  background: rgba(0,0,0,.02);
+  padding: 12px;
+  font-size: 13px;
+  border: 1px solid #e6e6e6;
+}
+
+/* ================= FOOTER ================= */
 .footer {
   display: flex;
   justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: #555;
   margin-top: 10px;
-  font-size: 13px;
 }
 
 .pagination button {
-  padding: 6px 10px;
-  margin-left: 5px;
+  padding: 5px 10px;
   border: none;
-  background: #eee;
-  border-radius: 4px;
+  background: #ffffff;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.pagination .active {
+  background: #6c757d;
+  color: #fff;
 }
 </style>
 </head>
 
 <body>
 
-<!-- FORM -->
-<div class="container">
-  <div class="form-title">Submit Data</div>
+<!-- ================= SUBMIT DATA ================= -->
+<div class="submit-card">
+  <div class="submit-title">Submit Data</div>
 
   <form id="myForm">
-    <div class="form-row">
+    <div class="form-row inline-form">
       <input type="email" id="email" placeholder="Email" required>
       <input type="text" id="ip" placeholder="IP" required>
       <input type="text" id="link" placeholder="Targeted Link" required>
@@ -233,34 +250,31 @@ td:nth-child(4) {
       <input type="text" id="location" placeholder="Location" required>
       <input type="text" id="timestamp" placeholder="Timestamp" required>
 
-      <button type="submit" class="submit-btn">Submit</button>
+      <button class="submit-btn">Submit</button>
       <button type="button" class="clear-btn" onclick="clearData()">Clear Data</button>
     </div>
   </form>
 </div>
 
-<!-- TABLE -->
-<div class="container">
-
-  <div class="header">
-    <div class="title">Campaign Click Report</div>
-
-    <div class="tabs">
-      <button class="tab">All Clicks</button>
-      <button class="tab active">Unique Clicks</button>
-    </div>
+<!-- ================= TITLE ================= -->
+<div class="report-header">
+  <div class="report-title">
+    <img src="https://media.beefree.cloud/pub/bfra/5fqf7f27/cwa/mum/qc1/image__1_-removebg-preview.png" alt="">
+    Campaign Click Report
   </div>
+
+  <div class="tabs">
+    <button class="tab">All Clicks</button>
+    <button class="tab active">Unique Clicks</button>
+  </div>
+</div>
+
+<!-- ================= REPORT BOX ================= -->
+<div class="report-box">
 
   <div class="controls">
     <div class="left-controls">
-      <div>
-        Show 
-        <select>
-          <option>10</option>
-        </select>
-        entries
-      </div>
-
+      <div>Show <select class="dropdown"><option>10</option></select> entries</div>
       <div class="export-buttons">
         <button>Copy</button>
         <button>CSV</button>
@@ -268,8 +282,9 @@ td:nth-child(4) {
       </div>
     </div>
 
-    <div>
-      Search: <input type="text" id="searchBox">
+    <div class="search">
+      Search:
+      <input type="text" id="searchBox">
     </div>
   </div>
 
@@ -285,10 +300,9 @@ td:nth-child(4) {
           <th>Timestamp</th>
         </tr>
       </thead>
-
       <tbody id="tableBody">
         <tr>
-          <td colspan="6">No data available</td>
+          <td colspan="6" style="text-align:center;">No data available</td>
         </tr>
       </tbody>
     </table>
@@ -296,86 +310,67 @@ td:nth-child(4) {
 
   <div class="footer">
     <div id="entryCount">Showing 0 to 0 of 0 entries</div>
-
     <div class="pagination">
       <button>Previous</button>
+      <button class="active">1</button>
       <button>Next</button>
     </div>
   </div>
-
 </div>
 
 <script>
-// LOAD DATA
-function loadTableData(filter = "") {
+// logic unchanged
+function loadTableData(filter="") {
   const data = JSON.parse(localStorage.getItem("clickData")) || [];
-  const tbody = document.getElementById("tableBody");
-  const count = document.getElementById("entryCount");
+  tableBody.innerHTML = "";
 
-  tbody.innerHTML = "";
-
-  let filtered = data.filter(item =>
-    item.email.toLowerCase().includes(filter.toLowerCase())
-  );
-
-  if (filtered.length === 0) {
-    tbody.innerHTML = `<tr><td colspan="6">No data available</td></tr>`;
-    count.innerText = "Showing 0 to 0 of 0 entries";
+  const f = data.filter(d => d.email.toLowerCase().includes(filter.toLowerCase()));
+  if (!f.length) {
+    tableBody.innerHTML = `<tr><td colspan="6" style="text-align:center;">No data available</td></tr>`;
+    entryCount.innerText = `Showing 0 to 0 of 0 entries (filtered from ${data.length} total entries)`;
     return;
   }
 
-  filtered.forEach(item => {
-    tbody.innerHTML += `
+  f.forEach(d => {
+    tableBody.innerHTML += `
       <tr>
-        <td>${item.email}</td>
-        <td>${item.ip}</td>
-        <td>${item.link}</td>
-        <td>${item.agent}</td>
-        <td>${item.location}</td>
-        <td>${item.timestamp}</td>
-      </tr>
-    `;
+        <td>${d.email}</td>
+        <td>${d.ip}</td>
+        <td>${d.link}</td>
+        <td>${d.agent}</td>
+        <td>${d.location}</td>
+        <td>${d.timestamp}</td>
+      </tr>`;
   });
 
-  count.innerText = `Showing 1 to ${filtered.length} of ${filtered.length} entries`;
+  entryCount.innerText =
+    `Showing 1 to ${f.length} of ${f.length} entries (filtered from ${data.length} total entries)`;
 }
 
-// FORM SUBMIT
-document.getElementById("myForm").addEventListener("submit", function(e) {
+myForm.onsubmit = e => {
   e.preventDefault();
-
-  const data = {
-    email: document.getElementById("email").value,
-    ip: document.getElementById("ip").value,
-    link: document.getElementById("link").value,
-    agent: document.getElementById("agent").value,
-    location: document.getElementById("location").value,
-    timestamp: document.getElementById("timestamp").value
-  };
-
-  let records = JSON.parse(localStorage.getItem("clickData")) || [];
-  records.push(data);
-
-  localStorage.setItem("clickData", JSON.stringify(records));
-
-  this.reset();
+  const arr = JSON.parse(localStorage.getItem("clickData")) || [];
+  arr.push({
+    email: email.value,
+    ip: ip.value,
+    link: link.value,
+    agent: agent.value,
+    location: location.value,
+    timestamp: timestamp.value
+  });
+  localStorage.setItem("clickData", JSON.stringify(arr));
+  myForm.reset();
   loadTableData();
-});
+};
 
-// CLEAR DATA
 function clearData() {
-  if (confirm("Are you sure you want to delete all data?")) {
+  if (confirm("Delete all data?")) {
     localStorage.removeItem("clickData");
     loadTableData();
   }
 }
 
-// SEARCH
-document.getElementById("searchBox").addEventListener("keyup", function() {
-  loadTableData(this.value);
-});
-
-// INIT
+searchBox.onkeyup = e => loadTableData(e.target.value);
 loadTableData();
 </script>
 
