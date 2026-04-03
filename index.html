@@ -101,7 +101,6 @@ body {
 /* Tabs */
 .tabs {
   display: flex;
-  gap: 6px;
 }
 
 .tab {
@@ -109,7 +108,7 @@ body {
   border: 1px solid #ccc;
   background: #fff;
   font-size: 13px;
-  border-radius: 4px;
+  border-radius: 5px 0 0 5px;
   cursor: pointer;
 }
 
@@ -117,6 +116,7 @@ body {
   background: #00788B;
   color: #fff;
   border-color: #00788B;
+  border-radius: 0 5px 5px 0;
 }
 
 /* ================= REPORT BOX ================= */
@@ -163,7 +163,7 @@ body {
   padding: 6px 10px;
   border: 1px solid #cfcfcf;
   border-radius: 4px;
-  width: 230px;
+  width: 240px;
 }
 
 /* ================= TABLE ================= */
@@ -183,7 +183,7 @@ thead th {
   font-size: 13px;
   font-weight: 600;
   text-align: left;
-  border-right: 1px solid rgba(255,255,255,0.3);
+  border-right: 1px solid #fff;
 }
 
 /* Email small */
@@ -224,7 +224,6 @@ tbody td {
   padding: 5px 10px;
   border: none;
   background: #ffffff;
-  border-radius: 3px;
   cursor: pointer;
 }
 
@@ -327,7 +326,7 @@ function loadTableData(filter="") {
   const f = data.filter(d => d.email.toLowerCase().includes(filter.toLowerCase()));
   if (!f.length) {
     tableBody.innerHTML = `<tr><td colspan="6" style="text-align:center;">No data available</td></tr>`;
-    entryCount.innerText = `Showing 0 to 0 of 0 entries (filtered from ${data.length} total entries)`;
+    entryCount.innerText = `Showing 0 to 0 of 0 entries`;
     return;
   }
 
@@ -344,19 +343,19 @@ function loadTableData(filter="") {
   });
 
   entryCount.innerText =
-    `Showing 1 to ${f.length} of ${f.length} entries (filtered from ${data.length} total entries)`;
+    `Showing 1 to ${f.length} of ${f.length} entries`;
 }
 
 myForm.onsubmit = e => {
   e.preventDefault();
   const arr = JSON.parse(localStorage.getItem("clickData")) || [];
   arr.push({
-    email: email.value,
-    ip: ip.value,
-    link: link.value,
-    agent: agent.value,
-    location: location.value,
-    timestamp: timestamp.value
+    email: document.getElementById("email").value,
+    ip: document.getElementById("ip").value,
+    link: document.getElementById("link").value,
+    agent: document.getElementById("agent").value,
+    location: document.getElementById("location").value,
+    timestamp: document.getElementById("timestamp").value
   });
   localStorage.setItem("clickData", JSON.stringify(arr));
   myForm.reset();
